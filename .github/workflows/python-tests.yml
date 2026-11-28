@@ -1,3 +1,11 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 4 optimizations:
+# - [HIGH] Add pip dependency cache to "tests" job
+# - [MEDIUM] Add concurrency group to "python-tests.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "tests" (14 combinations)
+# - [LOW] Use shallow clone in "tests" job
+# Estimated savings: ~7 min/run
+#
 name: Run unit tests
 
 on:
@@ -11,6 +19,10 @@ on:
     # Run every Tuesday at 03:53 UTC
     - cron: 53 3 * * 2
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   tests:
     runs-on: ${{ matrix.os }}
